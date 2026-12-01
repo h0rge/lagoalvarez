@@ -4,10 +4,13 @@ import cors from "cors"; //evita bloqueos entre servidores
 import "dotenv/config"  //para poder usar variables de entorno
 /* import {MongoClient} from "mongodb"; //importa módulo de conexion a MongoDB */
 import mongoose from "mongoose"; //importa módulo de conexion a MongoDB
+import bcrypt from "bcrypt";
 
 import pacientesRutas from './rutas/pacientes.rutas.js';
 import doctoresRutas from './rutas/doctores.rutas.js';
 import citasRutas from './rutas/citas.rutas.js'
+import Usuario from './modelos/usuario.js'; //importa el modelo de usuario
+import authRutas from './rutas/usuarios.rutas.js'; //importa las rutas de usuarios
 //importa el modelo de paciente y las funciones de la api de pacientes
 
 //creamos la aplicacion express
@@ -17,6 +20,7 @@ app.use(express.json()); //para poder recibir json en el body de las peticiones
 app.use(`/api/pacientes`, pacientesRutas); //usa las rutas de pacientes
 app.use(`/api/doctores`, doctoresRutas);
 app.use(`/api/citas`, citasRutas);
+app.use(`/api/auth`, authRutas); //usa las rutas de usuarios
 // USA EL PUERTO DEFINIDO EN LAS VARIABLES DE ENTORNO, SI NO COGE 3000
 const PORT = process.env.PORT || 3000;
 
@@ -54,6 +58,22 @@ app.get('/api/especialidades', (req, res) => {
 
 });
 
+async function creaAdmin() {
+    const existeAdmin = await Usuario.findOne({rol: "admin" });
+    if (!existeAdmin) {
+        const passHash = await bcrypt.hash("admin123", 10);
+        await Usuario.create({
+            dniusu: "99999999R",
+            mailusu: "admin@sanidadteis.com",
+            passusu: passHash,
+            rol: "admin"
+        });
+        console.log("Admin default creado");
+    }
+    
+}
+
+//Ponemos el servidor a escuchar en el puerto 3000
 
 async function iniciaServer() {
     try {
@@ -61,6 +81,8 @@ async function iniciaServer() {
         // await client.connect(); SI QUISIESEMOS USAR MONGODB
         await mongoose.connect(MONGO_URI);
         console.log("Conectado a MongoDB");
+        //Crea el admin después de conectarse a MongoDB
+        await creaAdmin();
         //iniciamos el servidor
         app.listen(PORT, () => {
             console.log(`Servidor iniciado en el http://localhost:${PORT}`);
@@ -71,3 +93,4 @@ async function iniciaServer() {
 }
 
 iniciaServer();
+

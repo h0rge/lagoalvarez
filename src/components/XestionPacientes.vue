@@ -74,7 +74,7 @@
         </label>
       </div>
       <div class="fila">
-        <div class="fila">
+        <div>
           <button type="submit" class="btn-guardar" :disabled="
             novoPaciente.dnipac === '' ||
             novoPaciente.nomepac === '' ||
