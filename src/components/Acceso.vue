@@ -3,7 +3,7 @@
     <h4>
       <span>Acceso de usuarios</span>
     </h4>
-    <form @submit.prevent="guardarPaciente">
+    <form @submit.prevent="handleLogin">
       <div class="fila">
         <div class="campo campo-label">
           <label>DNI:</label>
@@ -50,24 +50,63 @@
 </template>
 
 <script setup>
-/// Zona de declaracións
-import { ref } from 'vue';
-let dni = ref('');
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { loginUsuario } from "../api/auth";
+import { useauthStore } from "../store/authStore";
 
-/// Zona de ciclo de vida
+const router = useRouter();
+const authStore = useauthStore();
 
+const usuario = ref("");
+const password = ref("");
+const showPassword = ref(false);
+const cargando = ref(false);
+const mensaje = ref("");
+const error = ref(false);
 
-/// Zona de métodos ou funcións
+async function handleLogin() {
+  mensaje.value = "";
+  error.value = false;
 
+  const usuarioLimpio = usuario.value.trim();
+  if (!usuarioLimpio.trim() || !password.value.trim()) {
+    error.value = true;
+    mensaje.value = "Debes indicar usuario (DNI ou correo) e contrasinal.";
+    return;
+  }
 
-//===================================================================================
-// Funciones auxiliares
+  cargando.value = true;
+  try {
+    const data = await loginUsuario({
+      usuario: usuarioLimpio,
+      password: password.value,
+    });
 
+    if (!data?.token) {
+      throw new Error("Non se recibiu un token de autenticación válido.");
+    }
 
+    authStore.setAuthData({
+      dniusu: data.dniusu,
+      mailusu: data.mailusu,
+      rol: data.rol,
+      token: data.token,
+    });
 
-function dniValido(dni) {
-  
-  return validarDni(dni) && validarDni2(dni)
+    password.value = "";
+    await router.push("/");
+  } catch (err) {
+    error.value = true;
+    mensaje.value =
+      err.response?.data?.message ||
+      err.response?.data?.mensaje ||
+      err.response?.data?.error ||
+      err.message ||
+      "Error ao iniciar sesión.";
+  } finally {
+    cargando.value = false;
+  }
 }
 
 function validarDni(dni) {
