@@ -7,8 +7,10 @@ const CitaSchema = new mongoose.Schema(
         fecha: {type: String, required: true},
         hora: {type: String, required: true},
         motivo: {type: String, required: true},
-        observacions: {type: String, default: ""},
-        estado: {type: String, default: "pendente"}
+        tarifa: {type: String, required: true},
+        diagnostico: {type: String, default: ""},
+        tratamiento: {type: String, default: ""},
+        estado: {type: String, default: "pendente"},
     },
 
     {

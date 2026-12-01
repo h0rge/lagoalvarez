@@ -73,15 +73,22 @@
           </a>
         </label>
       </div>
-      <button type="submit" class="btn-guardar" :disabled="
-        novoPaciente.dnipac === '' ||
-        novoPaciente.nomepac === '' ||
-        novoPaciente.apelpac === '' ||
-        novoPaciente.movilpac === '' ||
-        !novoPaciente.lodpac
-        ">
-        Gardar
-      </button>
+      <div class="fila">
+        <div class="fila">
+          <button type="submit" class="btn-guardar" :disabled="
+            novoPaciente.dnipac === '' ||
+            novoPaciente.nomepac === '' ||
+            novoPaciente.apelpac === '' ||
+            novoPaciente.movilpac === '' ||
+            !novoPaciente.lodpac
+            ">
+            Gardar
+          </button>
+      </div>
+        <button
+          type="button"
+          @click="descargarPdfPaciente">🖨️</button>
+      </div>
     </form>
     <h4>📋 Listaxe de pacientes</h4>
     <table v-if="pacientes.length > 0">

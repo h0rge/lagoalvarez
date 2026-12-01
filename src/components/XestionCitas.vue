@@ -8,7 +8,7 @@
                     <input v-model="novaCita._id" readonly
                         type="text" class="inputdisabled" required style="text-align: center;"/>
                 </div>
-                <button type="button" @click="limpiaFormdoc">✨</button>
+                <button type="button" @click="limpiarFormcita">✨</button>
                 <button type="button" @click="buscarDoctor">🔍</button>
                 <div class="campo campo-dnipac">
                     <label>DNI do Paciente:</label>
@@ -58,6 +58,17 @@
                         required>
                 </div>
 
+                
+            </div>
+            <div class="fila">
+                <div class="campo campo-tarifa">
+                    <label for="tarifaCita">Tarifa</label>
+                    <input 
+                        v-model="novaCita.tarifa"
+                        type="number" 
+                        name="" 
+                        id="tarifaCita">
+                </div>
                 <div class="campo campo-estado">
                     <select 
                         v-model="novaCita.estado"
@@ -70,10 +81,19 @@
                 </div>
             </div>
             <div class="fila fila-observacions">
-                <div class="campo campo-observacions">
-                    <textarea v-model="novaCita.observacions" rows="3">
+                <div class="campo campo-diagnostico">
+                    <label for="diagnostico">Diagnóstico</label>
+                    <textarea v-model="novaCita.diagnostico" id="diagnostico" rows="3">
                 </textarea>
                 </div>
+                <div class="campo campo-tratamiento">
+                    <label for="tratamiento">Tratamiento</label>
+                    <textarea v-model="novaCita.tratamiento" id="tratamiento"  rows="3">
+                </textarea>
+                </div>
+            </div>
+            <div class="fila fila-checkbox">
+                <input type="checkbox" v-model="listandoTodas" @change="listarTodas" id="listar-todas"><label for="listar-todas">Listar todas</label>
             </div>
             <button 
                 type="submit" 
@@ -89,7 +109,7 @@
         <!--A: Se verá este comentario?-->
         <!--B: No, no se verá-->
         <h4><span>📋 Listaxe de Citas Paciente: {{ pacienteStore.apelpac }}</span></h4>
-        <table v-if="novaCita.pacienteDNI && citas.length > 0">
+        <table v-if="(novaCita.pacienteDNI || listandoTodas) && citas.length > 0">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -99,6 +119,7 @@
                     <th>ID do Doctor</th>
                     <th>Hora</th>
                     <th>Motivo da Cita</th>
+                    <th>Tarifa</th>
                     <th>Estado</th>
                     <th>Accións</th>
                 </tr>
@@ -112,6 +133,7 @@
                     <td>{{ c.doctorId }}</td>
                     <td>{{ c.hora }}</td>
                     <td>{{ c.motivo }}</td>
+                    <td>{{ c.tarifa }}</td>
                     <td>{{ c.estado }}</td>
                     <td style="text-align: center;">
                         <button title="Editar" @click="editarCita(index)">
@@ -124,8 +146,7 @@
                 </tr>
             </tbody>
         </table>
-
-        <p v-else>Ningún pacientes seleccionado.</p>
+        <p v-else>Non hai paciente seleccionado.</p>
     </div>
 </template>
 
@@ -134,17 +155,19 @@
   import { ref, reactive, onMounted } from "vue";
   import { usepacienteStore } from "../store/pacienteStore.js"
   import { usedoctorStore } from "../store/doctorStore.js"
-  import { saveCita, getCitas, modifyCita, deleteCita } from "../api/citas.js";
+  import { saveCita, getCitas, getAllCitas, modifyCita, deleteCita } from "../api/citas.js";
   import { getDoctores } from "../api/doctores.js";
   import { alertaConfirmacion, alertaExito } from "../utils/alertas.js";
-    
+
 
 const citas = ref([])  //almacena la lista de doctores e os seus cambios
 const doctores = ref([])
 const editando = ref(false)
+const listandoTodas = ref(false)
 
 const pacienteStore = usepacienteStore();
 const doctorStore = usedoctorStore();
+
 
 const novaCita = reactive({
     pacienteDNI: '',
@@ -152,9 +175,11 @@ const novaCita = reactive({
     fecha: '',
     hora: '',
     motivo: '',
-    observacions: '',
+    tarifa: '',
+    diagnostico: '',
+    tratamiento: '',
     estado: 'Pendente'
-  });
+});
 
 /// Zona de ciclo de vida
 
@@ -175,10 +200,13 @@ const limpiarFormcita = () => {
       doctorId: '',
       hora: '',
       motivo: '',
+      tarifa: '',
+      diagnostico: '',
+      tratamiento: '',
       estado: 'Pendente'
     });
-    // pacienteStore.limpiarPaciente();
-    // doctorStore.limpiarDoctor();
+    pacienteStore.limpiarPaciente();
+    doctorStore.limpiarDoctor();
     editando.value = false;
   };
 
@@ -188,8 +216,10 @@ const limpiarFormcita = () => {
       fecha: '',
       hora: '',
       motivo: '',
+      tarifa: '',
       estado: 'Pendente',
-      observacions: '',
+      diagnostico: '',
+      tratamiento: '',
     });
     // pacienteStore.limpiarPaciente();
     // doctorStore.limpiarDoctor();
@@ -197,6 +227,27 @@ const limpiarFormcita = () => {
   }
 //CRUD
 //Read
+
+async function listarTodas() {
+    console.log("por lo menos la funcion se llama");
+    
+    try {
+        if (listandoTodas.value) {
+            citas.value = await getAllCitas()
+            doctores.value = await getDoctores()
+            console.log('se cambio el valor')
+        }
+        if (!listandoTodas.value) {
+            await buscarPaciente()
+        }
+        console.log(`Listando todas: ${listandoTodas.value}`)
+    } catch (error) {
+      citas.value = [];
+      console.error('Error ao recuperar todas as citas ', error);
+      alertaError('Error al recuperar todas las citas');
+    }
+}
+
 async function buscarPaciente() {
     const dni = novaCita.pacienteDNI.trim().toUpperCase();
     if (!dni) {
@@ -213,9 +264,9 @@ async function buscarPaciente() {
     }
   }
 
-  function buscarNombreDoctor(cita) {
+function buscarNombreDoctor(cita) {
     const citaPaciente = citas.value.find(item => item.pacienteDNI === novaCita.pacienteDNI && item._id === cita._id);
-    const doctor = doctores.value.find(item => String(item._id) === String(citaPaciente?.doctorId)
+    const doctor = doctores.value.find(item => String(item._id) === String(cita.doctorId)
     );
     return doctor?.apeldoc || '';
   }
@@ -300,9 +351,13 @@ async function eliminarCita(index) {
             return
         }
         await deleteCita(citas.value[index]._id)
-        limpiarCasiTodo()
+        limpiarCasiTodo()//
         await buscarPaciente();
         console.log("Cita eliminada correctamente");
+        if (listarTodas) {
+            await listarTodas();
+            getAllCitas()
+        }
         getCitas();
     } catch (error) {
         console.error("Erro ao eliminar a cita ", error);

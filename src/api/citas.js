@@ -14,6 +14,11 @@ export async function getCitas(pacienteDNI) {
     return res.data;
 }
 
+export async function getAllCitas() {
+    const res = await axios.get(`${API_URL}/citas`);
+    return res.data;
+}
+
 export async function modifyCita(id, cita) {
     const res = await axios.put(`${API_URL}/citas/${id}`, cita);
     return res.data;

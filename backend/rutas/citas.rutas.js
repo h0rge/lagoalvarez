@@ -19,6 +19,19 @@ try {
     });
 }
 });
+//Obter todas
+router.get("/", async (req, res) => {
+try {
+    const citas = await Cita.find();
+
+    res.json(citas);
+} catch (error) {
+    console.error("ERROR AL OBTENER TODAS LAS CITAS :", error);
+    res.status(500).json({
+    mensaje: "Error al obtener todas las citas",
+    });
+}
+});
 
 // Obtener todos
 router.get("/", async (req, res) => {

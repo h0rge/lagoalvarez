@@ -145,6 +145,7 @@ import { getPacientes } from '../api/pacientes.js'
     
 const especialidades = ref([])
 
+
 const doctores = ref([])  //almacena la lista de doctores e os seus cambios
 const editando = ref(false)
 

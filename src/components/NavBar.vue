@@ -12,6 +12,19 @@
       <li><RouterLink to="/xestion-doctores">Doctores</RouterLink></li>
       <li><RouterLink to="/xestion-citas">Citas</RouterLink></li>
       <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
+      <li>
+        <details name="Acceso">
+          <summary>Identifícate</summary>
+          <ul class="lista-acceso-opciones">
+            <li>
+              <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
+            </li>
+            <li>
+              <RouterLink to="/rexistro" style="color: white;">Registrarse</RouterLink>
+            </li>
+          </ul>
+        </details>
+      </li>
     </ul>
   </nav>
 </template>
@@ -22,6 +35,21 @@ const isOpen = ref(false) // actívase cuando fago click
 </script>
 
 <style scoped>
+details > summary {
+  font-weight: bold;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+}
+details > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+
 .navbar {
   position: sticky;
   top: 0;
@@ -57,6 +85,15 @@ const isOpen = ref(false) // actívase cuando fago click
   border-bottom: 0.2rem solid #ffe66d;
 }
 
+.lista-acceso-opciones {
+  position: absolute;
+  top: calc(100%);
+  right: 0px;
+  background-color: #1b6534;
+  border-radius: 0px 0px 9px 9px;
+  padding: 0px 15px 15px 15px;
+}
+
 /* NUEVO */
 .hamburger {
   display: none;
@@ -86,4 +123,6 @@ const isOpen = ref(false) // actívase cuando fago click
     display: flex;
   }
 }
+
+
 </style>

@@ -8,6 +8,8 @@ import PoliticaPrivacidad from "../components/PoliticaPrivacidad.vue";
 import XestionDoctores from "../components/XestionDoctores.vue";
 import XestionCitas from "../components/XestionCitas.vue";
 import AvisoLegal from '../components/AvisoLegal.vue';
+import Acceso from '../components/Acceso.vue';
+import Rexistro from '../components/Rexistro.vue';
 
 
 const routes = [
@@ -18,6 +20,8 @@ const routes = [
     {path: '/politica-privacidad', name: 'PoliticaPrivacidad', component: PoliticaPrivacidad},
     {path: '/xestion-doctores', name: 'XestionDoctores', component: XestionDoctores},
     {path: '/xestion-citas', name: 'XestionCitas', component: XestionCitas},
+    {path: '/acceso', name: 'Acceso', component: Acceso},
+    {path: '/rexistro', name: 'Rexistro', component: Rexistro},
     {path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound},
 ]
 

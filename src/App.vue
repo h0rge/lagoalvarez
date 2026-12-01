@@ -10,7 +10,6 @@
 </template>
 
   <script setup>
-  import HelloWorld from './components/HelloWorld.vue'
   import NavBar from './components/NavBar.vue';
   import FooTer from './components/FooTer.vue';
   </script>
