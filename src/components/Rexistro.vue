@@ -15,11 +15,11 @@
       </div>
       <div class="fila">
         <div class="campo campo-dni">
-          <input v-model="dni"
+          <input v-model="dniusu"
             type="text" placeholder="Introduce o teu usuario" required style=""
-            @blur="dniValido(dni); dni = dni.toUpperCase()"/>
+            @blur="dniValido(dniusu); dniusu = dniusu.toUpperCase()"/>
             <br>
-          <p v-if="!dniValido(dni) && dni!==''" style="color: red;">Introduce un dni válido  </p>
+          <p v-if="!dniValido(dniusu) && dniusu!==''" style="color: red;">Introduce un dni válido  </p>
         </div>
       </div>
       <div class="fila">
@@ -47,7 +47,7 @@
 <script setup>
 /// Zona de declaracións
 import { ref } from 'vue';
-let dni = ref('');
+let usuario = ref('');
 
 /// Zona de ciclo de vida
 
@@ -60,25 +60,25 @@ let dni = ref('');
 
 
 
-function dniValido(dni) {
+function dniValido(dniusu) {
   
-  return validarDni(dni) && validarDni2(dni)
+  return validarDni(dniusu) && validarDni2(dniusu)
 }
 
-function validarDni(dni) {
+function validarDni(dniusu) {
   try {
     const dniregex = /^[0-9]{8}[A-Z]$/; // Expresión regular para validar el formato del DNI
-    return dniregex.test(dni.toUpperCase());
+    return dniregex.test(dniusu.toUpperCase());
   } catch {
     console.log("error");
     
   }
 }
 
-function validarDni2(dni) {
+function validarDni2(dniusu) {
   const dniarray = ['T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'];
-  const numerosDni = dni.slice(0, 8);
-  const letraDni = dni.slice(8, 9);
+  const numerosDni = dniusu.slice(0, 8);
+  const letraDni = dniusu.slice(8, 9);
   return dniarray[numerosDni % 23] === letraDni.toUpperCase();
 }
 

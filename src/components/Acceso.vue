@@ -11,11 +11,12 @@
       </div>
       <div class="fila">
         <div class="campo campo-dni">
-          <input v-model="dni"
+          <input v-model="usuario"
             type="text" placeholder="Introduce o teu DNI" required style=""
-            @blur="dniValido(dni); dni = dni.toUpperCase()"/>
+            @input="usuario = usuario.toUpperCase() ; dniValido(usuario);"
+            />
             <br>
-          <p v-if="!dniValido(dni) && dni!==''" style="color: red;">Introduce un dni válido  </p>
+          <p v-if="!dniValido(usuario) && usuario!==''" style="color: red;">Introduce un dni válido  </p>
         </div>
       </div>
       <div class="fila">
@@ -29,7 +30,7 @@
         </div>
       </div>
       <div class="fila">
-        <button type="submit" class="btn" :disabled="!dniValido(dni)">
+        <button type="submit" class="btn" :disabled="!dniValido(usuario)">
           Lembrar Sesión
         </button>
         <div class="fila">
@@ -66,6 +67,7 @@ const mensaje = ref("");
 const error = ref(false);
 
 async function handleLogin() {
+  console.log("Iniciando sesión con usuario:", usuario.value);
   mensaje.value = "";
   error.value = false;
 
@@ -109,20 +111,25 @@ async function handleLogin() {
   }
 }
 
-function validarDni(dni) {
+function dniValido(dniusu) {
+  
+  return validarDni(dniusu) && validarDni2(dniusu);
+}
+
+function validarDni(dniusu) {
   try {
     const dniregex = /^[0-9]{8}[A-Z]$/; // Expresión regular para validar el formato del DNI
-    return dniregex.test(dni.toUpperCase());
+    return dniregex.test(dniusu.toUpperCase());
   } catch {
     console.log("error");
     
   }
 }
 
-function validarDni2(dni) {
+function validarDni2(dniusu) {
   const dniarray = ['T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'];
-  const numerosDni = dni.slice(0, 8);
-  const letraDni = dni.slice(8, 9);
+  const numerosDni = dniusu.slice(0, 8);
+  const letraDni = dniusu.slice(8, 9);
   return dniarray[numerosDni % 23] === letraDni.toUpperCase();
 }
 

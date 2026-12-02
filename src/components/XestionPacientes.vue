@@ -240,7 +240,7 @@ async function guardarPaciente() {
     }
     
     editando.value = false;
-    usepacienteStore.seleccionarPaciente(novoPaciente);
+    usepacienteStore().seleccionarPaciente(novoPaciente);
     /*
     const pacienteGuardado = await savePaciente(novoPaciente);
     pacientes.value.push(pacienteGuardado);

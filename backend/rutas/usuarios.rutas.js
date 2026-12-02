@@ -2,7 +2,7 @@ import express from "express";
 import bcript from "bcrypt";
 import Usuario from "../modelos/usuario.js";
 import jwt from "jsonwebtoken";
-import Doctor from "./modelos/Doctor.js";
+import Doctor from "../modelos/Doctor.js";
 
 const router = express.Router();
 
@@ -132,3 +132,4 @@ router.post("/login", async (req, res) => {
     });
   }
 });
+export default router;
