@@ -87,7 +87,9 @@
       </div>
         <button
           type="button"
-          @click="descargarPdfPaciente">🖨️</button>
+          @click="descargarPdfPaciente"
+          >🖨️
+        </button>
       </div>
     </form>
     <h4>📋 Listaxe de pacientes</h4>

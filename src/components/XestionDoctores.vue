@@ -79,16 +79,23 @@
                     </a>
                 </label>
             </div>
-            <button 
-                type="submit" 
-                class="btn-guardar" 
-                :disabled="novoDoctor.nomedoc === '' ||
-                           novoDoctor.apeldoc === '' ||
-                           !novoDoctor.espedoc ||
-                           !novoDoctor.loddoc
-                ">
-                Gardar
-            </button>
+            <div class="fila fila-botones">
+                <button
+                    type="submit"
+                    class="btn-guardar"
+                    :disabled="novoDoctor.nomedoc === '' ||
+                               novoDoctor.apeldoc === '' ||
+                               !novoDoctor.espedoc ||
+                               !novoDoctor.loddoc
+                    ">
+                    Gardar
+                </button>
+                <button
+                    type="button"
+                    @click="generarPDFDoctores"
+                    :disabled="doctores.length === 0">🖨️
+                </button>
+            </div>
         </form>
         <h4>📋 Listaxe de doctores</h4>
         <table v-if="doctores.length > 0">
@@ -140,8 +147,9 @@
         modifyDoctor,
         deleteDoctor
     } from "../api/doctores.js"
-import { getPacientes } from '../api/pacientes.js'
-    
+    import { getPacientes } from '../api/pacientes.js'
+    import { jsPDF } from 'jspdf'
+    import { autoTable } from 'jspdf-autotable'
     
 const especialidades = ref([])
 
@@ -158,6 +166,46 @@ const novoDoctor = reactive({
   espedoc: "",
   loddoc: false //aceptación politica privacidade
 });
+
+const generarPDFDoctores = () => {
+  const doc = new jsPDF();
+
+  //Título
+  doc.setFontSize(18);
+  doc.text("Listado de doctores", 14, 20)
+
+  //Fecha de generación
+  doc.setFontSize(10);
+  doc.text(
+    `Fecha:${new Date().toLocaleDateString("es-ES")}`,
+    14,
+    20
+  );
+
+  //Tabla
+    autoTable(doc, {
+        startY: 35,
+        head: [[
+            "ID", "Apellidos", "Nombre", "Móvil", "Especialidad"
+        ]],
+        body: doctores.value.map((doctor) => [
+            doctor.iddoc,
+            doctor.apeldoc,
+            doctor.nomedoc,
+            doctor.movildoc,
+            doctor.espedoc
+        ]),
+        styles: {
+            fontSize: 9,
+            cellPadding: 3
+        },
+        headStyles: {
+            fillColor: [30, 201, 164]
+        }
+    });
+
+    doc.save("listado_doctores.pdf");
+}
 
 /// Zona de ciclo de vida
 
@@ -357,6 +405,19 @@ form {
     width: 100%;
 }
 
+.fila-botones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.fila-botones > button {
+    align-self: center;
+}
+
 .campo {
     display: flex;
     flex: 1 1 220px;
@@ -429,8 +490,6 @@ form {
     padding: 0.4rem 1.5rem;
     border-radius: 0px;
     cursor: pointer;
-    margin: 0 auto;
-    display: block;
 }
 
 .campo input[readonly] {

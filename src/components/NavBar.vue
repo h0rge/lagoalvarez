@@ -17,7 +17,7 @@
           <summary>Identifícate</summary>
           <ul class="lista-acceso-opciones">
             <li>
-              <RouterLink to="/" v-if="authStore.estaAutenticado" style="color: white;">Log Out</RouterLink>
+              <RouterLink to="/" style="color: white;">Log Out</RouterLink>
             </li>
             <li>
               <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
