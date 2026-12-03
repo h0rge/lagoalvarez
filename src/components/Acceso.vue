@@ -26,7 +26,7 @@
       </div>
       <div class="fila">
         <div class="campo campo-contrasinal">
-          <input type="password" required placeholder="Introduce o teu contrasinal"/>
+          <input v-model="password" type="password" required placeholder="Introduce o teu contrasinal"/>
         </div>
       </div>
       <div class="fila">
@@ -112,7 +112,6 @@ async function handleLogin() {
 }
 
 function dniValido(dniusu) {
-  
   return validarDni(dniusu) && validarDni2(dniusu);
 }
 

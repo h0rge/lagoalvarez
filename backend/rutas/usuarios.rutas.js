@@ -1,5 +1,5 @@
 import express from "express";
-import bcript from "bcrypt";
+import bcrypt from "bcrypt";
 import Usuario from "../modelos/usuario.js";
 import jwt from "jsonwebtoken";
 import Doctor from "../modelos/Doctor.js";
@@ -16,7 +16,7 @@ router.post("/registro", async (req, res) => {
         if (existeUser) {
             return res.status(400).json({ message: "El usuario ya existe" });
         }
-        const haseadaPassword = await bcript.hash(passusu, 10);
+        const haseadaPassword = await bcrypt.hash(passusu, 10);
         const nuevoUsuario = new Usuario({ dniusu, mailusu, passusu: haseadaPassword });
         await nuevoUsuario.save();
         res.status(201).json({ message: "Usuario registrado exitosamente" });

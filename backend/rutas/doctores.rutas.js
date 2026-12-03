@@ -17,7 +17,7 @@ router.get("/", async (req, res) => {
 });
 
 
-
+// Obter un doctor
 router.get("/:id", async (req, res) => {
   try {
     const doctor = await Doctor.findOne({

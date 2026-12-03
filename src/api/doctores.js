@@ -19,6 +19,11 @@ export async function getDoctores() {
     // Ordena por apellido de forma ascendente
     return res.data;
 }
+//Obter doctor por id
+export async function getDoctorById(iddoctor) {
+    const res = await axios.get(`${API_URL}/doctores/${iddoctor}`)
+    return res.data
+}
 
 // Obtener doctores por especialidad
 export async function getDoctorByEspecialidad(especialidad) {

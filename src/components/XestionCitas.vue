@@ -95,16 +95,23 @@
             <div class="fila fila-checkbox">
                 <input type="checkbox" v-model="listandoTodas" @change="listarTodas" id="listar-todas"><label for="listar-todas">Listar todas</label>
             </div>
-            <button 
-                type="submit" 
-                class="btn-guardar" 
-                :disabled="novaCita.fecha === '' || 
-                novaCita.pacienteDNI === '' || 
-                novaCita.doctorId === '' || 
-                novaCita.hora === '' || 
-                novaCita.estado === ''">
-                Gardar
-            </button>
+            <div class="fila">
+                <button
+                    type="submit"
+                    class="btn-guardar"
+                    :disabled="novaCita.fecha === '' ||
+                    novaCita.pacienteDNI === '' ||
+                    novaCita.doctorId === '' ||
+                    novaCita.hora === '' ||
+                    novaCita.estado === ''">
+                    Gardar
+                </button>
+                <button
+                    type="button"
+                    @click="generarPDFCita"
+                    :disabled="doctores.length === 0">🖨️
+                </button>
+            </div>
         </form>
         <!--A: Se verá este comentario?-->
         <!--B: No, no se verá-->
@@ -158,10 +165,14 @@
   import { saveCita, getCitas, getAllCitas, modifyCita, deleteCita } from "../api/citas.js";
   import { getDoctores } from "../api/doctores.js";
   import { alertaConfirmacion, alertaExito } from "../utils/alertas.js";
+  import { jsPDF } from 'jspdf'
+  import { autoTable } from 'jspdf-autotable'
+import { getPacientes } from "../api/pacientes.js";
 
 
 const citas = ref([])  //almacena la lista de doctores e os seus cambios
 const doctores = ref([])
+const pacientes = ref([])
 const editando = ref(false)
 const listandoTodas = ref(false)
 
@@ -181,6 +192,43 @@ const novaCita = reactive({
     estado: 'Pendente'
 });
 
+const generarPDFCita = () => {
+  const cita = new jsPDF();
+
+  //Título
+  cita.setFontSize(18);
+  
+
+  //Fecha de generación
+  cita.setFontSize(10);
+  
+
+  //Tabla
+    autoTable(cita, {
+        startY: 35,
+        head: [[
+            "DNI do Paciente", "Fecha", "Hora",  "Nome Doctor", "Especialidad", "Motivo da Cita"
+        ]],
+        body: [[
+            novaCita.pacienteDNI,
+            novaCita.fecha,
+            novaCita.hora,
+            buscarNombreDoctor(novaCita),
+            buscarEspeDoc(novaCita),
+            novaCita.motivo
+        ]],
+        styles: {
+            fontSize: 9,
+            cellPadding: 3
+        },
+        headStyles: {
+            fillColor: [30, 201, 164]
+        }
+    });
+
+    cita.save(`cita_${buscarApelPac(novaCita)}.pdf`);
+}
+
 /// Zona de ciclo de vida
 
 onMounted(async () => {
@@ -188,6 +236,7 @@ onMounted(async () => {
     novaCita.doctorId = doctorStore.id || '';
     await buscarPaciente();
     doctores.value = await getDoctores();
+    pacientes.value = await getPacientes();
   });
 
 // Zona de métodos ou funcións
@@ -271,6 +320,20 @@ function buscarNombreDoctor(cita) {
     return doctor?.apeldoc || '';
   }
 
+function buscarEspeDoc(cita) {
+    const citaPaciente = citas.value.find(item => item.pacienteDNI === novaCita.pacienteDNI && item._id === cita._id);
+    const doctor = doctores.value.find(item => String(item._id) === String(cita.doctorId));
+    return doctor?.espedoc || '';
+}
+
+function buscarApelPac(cita) {
+
+    const citaPaciente = citas.value.find(item => item.pacienteDNI === novaCita.pacienteDNI && item._id === cita._id);
+    const paciente = pacientes.value.find(item => String(item.dnipac) === String(cita.pacienteDNI));
+    console.log(paciente.apelpac)
+    return paciente?.apelpac || '';
+}
+
 //Create
 async function guardarCita() {
     try {
@@ -320,6 +383,7 @@ async function buscarDoctor() {
         }
     }
 }
+
 
 //Update
 async function editarCita(index) {
@@ -463,8 +527,6 @@ form {
     padding: 0.4rem 1.5rem;
     border-radius: 0px;
     cursor: pointer;
-    margin: 0 auto;
-    display: block;
 }
 
 .campo input[readonly] {

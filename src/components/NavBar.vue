@@ -17,7 +17,7 @@
           <summary>Identifícate</summary>
           <ul class="lista-acceso-opciones">
             <li>
-              <RouterLink to="/" style="color: white;">Log Out</RouterLink>
+              <RouterLink to="/" v-if="useauthStore.estaAutenticado" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
             </li>
             <li>
               <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
@@ -35,6 +35,12 @@
 <script setup>
 import { ref } from "vue" // será boolean
 const isOpen = ref(false) // actívase cuando fago click
+import { useauthStore } from '../store/authStore';
+
+function cerrarSesion() {
+  useauthStore().logout()
+  isOpen.value = false
+}
 </script>
 
 <style scoped>

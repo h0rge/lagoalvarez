@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'https://localhost:3000/7api/auth/';
+const API_URL = 'http://localhost:3000/api/auth/';
 
 export async function registrarUsuario(dniusu, mailusu, passusu) {
     try {
