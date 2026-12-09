@@ -3,19 +3,16 @@
     <h4>👥 Xestión de pacientes</h4>
     <form @submit.prevent="guardarPaciente">
       <div class="fila">
-        <div class="campo campo-horizontal">
-          <div class="subcampo campo-dni">
-            <label>DNI/CIF:</label>
-              <input v-model="novoPaciente.dnipac" v-on:input="novoPaciente.dnipac = novoPaciente.dnipac.toUpperCase()"
+        <div class="campo">
+          <label>DNI/CIF:</label>
+          <div class="campo-botones">
+            <input v-model="novoPaciente.dnipac" v-on:input="novoPaciente.dnipac = novoPaciente.dnipac.toUpperCase()"
               type="text" required style="text-align: center;" />
-            <div v-if="novoPaciente.dnipac !== '' && (!validarDni() || !validarDni2())" class="error-message">
-              <p class="error">O DNI/CIF non é válido</p>
-            </div>
-          </div>
-          <div class="subcampo campo-botoncitos">
-            
             <button type="button" @click="limpiaFormpac">✨</button>
-            <button type="button" @click="buscarPaciente">🔍</button>
+            <button type="button" @click="buscarPaciente">🔍</button>  
+          </div>
+          <div v-if="novoPaciente.dnipac !== '' && (!validarDni() || !validarDni2())" class="error-message">
+            <p class="error">O DNI/CIF non é válido</p>
           </div>
         </div>
         <div class="campo campo-nome">
@@ -445,27 +442,26 @@ form {
   min-width: 0;
 }
 
-.subcampo {
+.campo-botones {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  flex: 2 1 12rem;
-  min-width: 0;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.25rem;  
 }
+
+.campo-botones > input {
+    flex: 1;
+}
+
+.campo-botones > button {
+    flex: 0 0 auto;
+}
+
 
 .campo-horizontal {
   flex-direction: row;
 }
 
-.campo-botoncitos {
-  flex-direction: row;
-  gap: 0;
-  justify-content: center;
-}
-
-.campo-botoncitos > button {
-  flex-grow: 1;
-}
 .campo label {
   font-weight: 500;
   font: bold;
