@@ -6,6 +6,8 @@ import Doctor from "../modelos/Doctor.js";
 
 const router = express.Router();
 
+const JWT_SECRET = process.env.JWT_SECRET
+
 router.post("/registro", async (req, res) => {
     const { dniusu, mailusu, passusu } = req.body;
     if (!dniusu || !mailusu || !passusu) {
@@ -15,6 +17,7 @@ router.post("/registro", async (req, res) => {
         const existeUser = await Usuario.findOne({ dniusu });
         if (existeUser) {
             return res.status(400).json({ message: "El usuario ya existe" });
+
         }
         const haseadaPassword = await bcrypt.hash(passusu, 10);
         const nuevoUsuario = new Usuario({ dniusu, mailusu, passusu: haseadaPassword });
