@@ -3,16 +3,21 @@
     <h4>👥 Xestión de pacientes</h4>
     <form @submit.prevent="guardarPaciente">
       <div class="fila">
-        <div class="campo campo-dni">
-          <label>DNI/CIF:</label>
-          <input v-model="novoPaciente.dnipac" v-on:input="novoPaciente.dnipac = novoPaciente.dnipac.toUpperCase()"
-            type="text" required style="text-align: center;" />
+        <div class="campo campo-horizontal">
+          <div class="subcampo campo-dni">
+            <label>DNI/CIF:</label>
+              <input v-model="novoPaciente.dnipac" v-on:input="novoPaciente.dnipac = novoPaciente.dnipac.toUpperCase()"
+              type="text" required style="text-align: center;" />
+            <div v-if="novoPaciente.dnipac !== '' && (!validarDni() || !validarDni2())" class="error-message">
+              <p class="error">O DNI/CIF non é válido</p>
+            </div>
+          </div>
+          <div class="subcampo campo-botoncitos">
+            
+            <button type="button" @click="limpiaFormpac">✨</button>
+            <button type="button" @click="buscarPaciente">🔍</button>
+          </div>
         </div>
-        <div v-if="novoPaciente.dnipac !== '' && (!validarDni() || !validarDni2())" class="error-message">
-          <p class="error">O DNI/CIF non é válido</p>
-        </div>
-        <button type="button" @click="limpiaFormpac">✨</button>
-        <button type="button" @click="buscarPaciente">🔍</button>
         <div class="campo campo-nome">
           <label>Nome:</label>
           <input v-model="novoPaciente.nomepac" type="text" @keyup.enter="corrixirNome()" @blur="corrixirNome()"
@@ -42,9 +47,9 @@
         <div class="campo campo-telefono">
           <label>Telefono:</label>
           <input v-model="novoPaciente.movilpac" type="text" required />
-        </div>
-        <div v-if="novoPaciente.movilpac !== '' && (!validarTelf())" class="error-message">
-          <p class="error">O teléfono non é válido</p>
+          <div v-if="novoPaciente.movilpac !== '' && (!validarTelf())" class="error-message">
+            <p class="error">O teléfono non é válido</p>
+          </div>
         </div>
         <div class="campo campo-provincia">
           <label>Provincia:</label>
@@ -391,7 +396,6 @@ const limpiaFormpac = () => {
 .error {
   color: red;
   font-size: 0.9rem;
-  margin-top: 0.2rem;
 }
 
 .xestion-paciente {
@@ -420,9 +424,56 @@ form {
   margin-bottom: 2rem;
 }
 
-.fila {
-  flex-wrap: wrap;
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font: inherit;
+}
+
+
+.campo {
   display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.subcampo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 2 1 12rem;
+  min-width: 0;
+}
+
+.campo-horizontal {
+  flex-direction: row;
+}
+
+.campo-botoncitos {
+  flex-direction: row;
+  gap: 0;
+  justify-content: center;
+}
+
+.campo-botoncitos > button {
+  flex-grow: 1;
+}
+.campo label {
+  font-weight: 500;
+  font: bold;
+  text-align: start;
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   width: 100%;
 }
@@ -431,69 +482,15 @@ form {
   justify-content: center;
 }
 
-.campo {
-  flex-wrap: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 0px;
-  min-width: 0;
+.fila-derecha {
+  justify-content: start;
 }
 
-.campo-dni {
-  flex: 3;
-  /* ocupa menos espacio */
-  border-radius: 0px;
+.fila-izda {
+  justify-content: end;
 }
 
-.campo-nome {
-  flex: 3;
-  /* ocupa más espacio */
-  border-radius: 0px;
-}
 
-.campo-data-nacemento {
-  flex: 0.5;
-  /* ocupa menos espacio */
-}
-
-.campo-correo {
-  flex: 2;
-  /* ocupa más espacio */
-  border-radius: 0px;
-}
-
-.campo select {
-  flex: 1;
-  min-width: 0;
-  padding: 0.6rem;
-  border: 1px solid #ddd;
-  border-radius: 0px;
-  width: auto;
-}
-
-.campo-provincia {
-  flex: 1;
-  /* ocupa menos espacio */
-  border-radius: 0px;
-}
-
-.campo label {
-  max-width: 100px;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-weight: 500;
-  font: bold
-}
-
-.campo input {
-  flex: 1;
-  /* ocupa todo el espacio restante */
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 0px;
-  box-sizing: border-box;
-}
 
 .btn-guardar {
   background-color: #057559;

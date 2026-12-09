@@ -7,9 +7,8 @@ const UsuarioSchema = new mongoose.Schema(
     passusu: { type: String, required: true, default: "" },
     rol: {
         type: String,
-        enum: ["admin", "doctor", "paciente"],
-        required: true,
-        default: "paciente"
+        enum: ["","admin", "doctor", "paciente"],
+        default: ""
     }
     },
     {
