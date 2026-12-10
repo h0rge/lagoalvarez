@@ -9,7 +9,8 @@ const UsuarioSchema = new mongoose.Schema(
         type: String,
         enum: ["","admin", "doctor", "paciente"],
         default: ""
-    }
+    },
+    lopdusu: { type: Boolean, required: true}
     },
     {
         collection: "usuarios"

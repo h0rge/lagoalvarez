@@ -12,8 +12,7 @@ const pacienteSchema = new mongoose.Schema(
         dirpac: { type: String, required: false},
         movilpac: { type: String, required: true},
         propac: { type: String, required: false},
-        munipac: { type: String, required: false},
-        lodpac: { type: Boolean, required: true}
+        munipac: { type: String, required: false}
     },
 
     {

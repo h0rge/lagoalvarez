@@ -3,39 +3,49 @@
     <h4>
       <span>Rexistro de usuarios</span>
     </h4>
-    <form @submit.prevent="guardarPaciente">
+    <form @submit.prevent="registrarse">
       <div class="fila">
         <p>Introduce os teus datos para rexistrarte</p>
       </div>
       <div class="fila">
         <div class="campo campo-dni">
-          <input v-model="mail"
-            type="email" placeholder="Introduce o teu correo electrónico" required style=""/>
+          <input v-model="correo"
+            type="email" placeholder="Introduce o teu correo electrónico" required style=""
+            />
         </div>
       </div>
       <div class="fila">
         <div class="campo campo-dni">
-          <input v-model="dniusu"
+          <input v-model="dni"
             type="text" placeholder="Introduce o teu usuario" required style=""
-            @blur="dniValido(dniusu); dniusu = dniusu.toUpperCase()"/>
+            @input="dni = dni.toUpperCase() ; dniValido(dni);"/>
             <br>
-          <p v-if="!dniValido(dniusu) && dniusu!==''" style="color: red;">Introduce un dni válido  </p>
+          <p v-if="!dniValido(dni) && dni!==''" style="color: red;">Introduce un dni válido  </p>
         </div>
       </div>
       <div class="fila">
         <div class="campo campo-contrasinal">
-          <input type="password" required placeholder="Introduce o teu contrasinal"/>
+          <input v-model="contrasinal" type="password" required placeholder="Introduce o teu contrasinal"/>
         </div>
       </div>
       <div class="fila">
         <div class="campo campo-contrasinal">
-          <input type="password" required placeholder="Repetir contrasinal"/>
+          <input v-model="repetirContrasinal" type="password" required placeholder="Repetir contrasinal"/>
         </div>
       </div>
       <div class="fila">
-        <button type="submit" class="btn" :disabled="!dniValido(dni)">
+        <div class="campo-condicions">
+          <label>
+            <input v-model="aceptaCondiciones" type="checkbox" /> Aceptar a
+            <a :href="$router.resolve({ name: 'PoliticaPrivacidad' }).href" target="_blank" rel="noopener noreferrer">
+              Política de privacidade e confidencialidade
+            </a>
+          </label>
+        </div>
+        <button type="submit" class="btn" :disabled="!dniValido(dni)|| !aceptaCondiciones">
           Lembrar Sesión
-        </button><div>
+        </button>
+        <div>
           <p>Xa tiñas conta? <a href="acceso">Iniciar sesión</a></p>
         </div>
       </div>
@@ -47,17 +57,26 @@
 <script setup>
 /// Zona de declaracións
 import { ref } from 'vue';
+import { useRouter } from 'vue-router'
+import { registrarUsuario } from '../api/auth'
+import { alertaExito, alertaError } from '../utils/alertas'
 let usuario = ref('');
 
-/// Zona de ciclo de vida
+const router = useRouter()
+const dni = ref('')
+const correo = ref('')
+const contrasinal = ref('')
+const repetirContrasinal = ref('')
+const aceptaCondiciones = ref(false)
+const showPasswords = ref(false)
+const cargando = ref(false)
+const mensaje = ref('')
+const error = ref(false)
 
 
-/// Zona de métodos ou funcións
-
-
-//===================================================================================
-// Funciones auxiliares
-
+function validarContrasinal(contrasinal) {
+  return contrasinal.length >= 6
+}
 
 
 function dniValido(dniusu) {
@@ -80,6 +99,53 @@ function validarDni2(dniusu) {
   const numerosDni = dniusu.slice(0, 8);
   const letraDni = dniusu.slice(8, 9);
   return dniarray[numerosDni % 23] === letraDni.toUpperCase();
+}
+
+async function registrarse() {
+  mensaje.value = ''
+  error.value = false
+
+  if (!dniValido(dni.value)) {
+    error.value = true
+    mensaje.value = 'El DNI/NIE no es válido.'
+    return
+  }
+  
+  if (!validarContrasinal(contrasinal.value)) {
+    error.value = true
+    mensaje.value = 'La contraseña debe tener al menos seis caracteres.'
+    return
+  }
+  if (contrasinal.value !== repetirContrasinal.value) {
+    error.value = true
+    mensaje.value = 'Las contraseñas no coinciden.'
+    return
+  }
+  if (!aceptaCondiciones.value) {
+    error.value = true
+    mensaje.value = 'Debes aceptar la política de privacidad y confidencialidad.'
+    return
+  }
+
+  cargando.value = true
+  try {
+    const respuesta = await registrarUsuario(
+      dni.value.trim().toUpperCase(),
+      correo.value.trim(),
+      contrasinal.value
+    )
+    await alertaExito(respuesta.message || 'Usuario registrado con éxito')
+    await router.push('/acceso')
+  } catch (err) {
+    error.value = true
+    mensaje.value =
+      err.response?.data?.message ||
+      err.message ||
+      'No se pudo registrar el usuario.'
+    await alertaError(mensaje.value)
+  } finally {
+    cargando.value = false
+  }
 }
 
 </script>

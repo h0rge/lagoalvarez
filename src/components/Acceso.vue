@@ -13,7 +13,6 @@
         <div class="campo campo-dni">
           <input v-model="usuario"
             type="text" placeholder="Introduce o teu DNI" required style=""
-            @input="usuario = usuario.toUpperCase() ; dniValido(usuario);"
             />
             <br>
           <p v-if="!dniValido(usuario) && usuario!==''" style="color: red;">Introduce un dni válido  </p>
