@@ -397,87 +397,68 @@ form {
     box-sizing: border-box;
 }
 
-.fila {
-    display: flex;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 1rem;
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea {
     width: 100%;
-}
-
-.fila-botones {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    width: 100%;
-}
-
-.fila-botones > button {
-    align-self: center;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font: inherit;
 }
 
 .campo {
-    display: flex;
-    flex: 1 1 220px;
-    min-width: min(100%, 220px);
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0.35rem;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.campo-botones {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.25rem;  
+}
+
+.campo-botones > input {
+    flex: 1;
+}
+
+.campo-botones > button {
+    flex: 0 0 auto;
+}
+
+
+.campo-horizontal {
+  flex-direction: row;
 }
 
 .campo label {
-    font-weight: 600;
-    color: #374151;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+  font-weight: 500;
+  font: bold;
+  text-align: start;
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
 }
 
-.campo input,
-.campo select {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    min-height: 2.5rem;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid #d1d5db;
-    border-radius: 3px;
-    box-sizing: border-box;
-    background: #fff;
+.fila-centrada {
+  justify-content: center;
 }
 
-.campo input:not([type="radio"]),
-.campo select {
-    width: auto;
+.fila-derecha {
+  justify-content: start;
 }
 
-.campo-colegiado input[type="radio"] {
-    width: 1rem;
-    height: 1rem;
-    min-height: 1rem;
-    flex: 0 0 auto;
-    padding: 0;
-    margin: 0;
-}
-
-.campo input:focus,
-.campo select:focus {
-    outline: 2px solid rgba(5, 117, 89, 0.25);
-    border-color: #057559;
-}
-
-.fila > .error-message {
-    flex: 1 1 100%;
-    margin: 0;
-}
-
-.fila > button:not(.btn-guardar) {
-    min-height: 2.5rem;
-    align-self: flex-end;
+.fila-izda {
+  justify-content: end;
 }
 
 .btn-guardar {

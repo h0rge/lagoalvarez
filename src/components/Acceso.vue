@@ -13,9 +13,9 @@
         <div class="campo campo-dni">
           <input v-model="usuario"
             type="text" placeholder="Introduce o teu DNI" required style=""
+            @blur="usuario = dniMayus(usuario)"
             />
             <br>
-          <p v-if="!dniValido(usuario) && usuario!==''" style="color: red;">Introduce un dni válido  </p>
         </div>
       </div>
       <div class="fila">
@@ -112,6 +112,14 @@ async function handleLogin() {
 
 function dniValido(dniusu) {
   return validarDni(dniusu) && validarDni2(dniusu);
+}
+
+function dniMayus(usuario) {
+  if (dniValido(usuario)) {
+    return usuario.toUpperCase()
+  } else {
+    return usuario
+  }
 }
 
 function validarDni(dniusu) {
