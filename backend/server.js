@@ -9,7 +9,7 @@ import bcrypt from "bcrypt";
 import pacientesRutas from './rutas/pacientes.rutas.js';
 import doctoresRutas from './rutas/doctores.rutas.js';
 import citasRutas from './rutas/citas.rutas.js'
-import Usuario from './modelos/usuario.js'; //importa el modelo de usuario
+import Usuario from './modelos/Usuario.js'; //importa el modelo de usuario
 import authRutas from './rutas/usuarios.rutas.js'; //importa las rutas de usuarios
 //importa el modelo de paciente y las funciones de la api de pacientes
 

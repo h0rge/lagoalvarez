@@ -2,12 +2,12 @@ import mongoose from "mongoose"
 
 const UsuarioSchema = new mongoose.Schema(
     {
-    dniusu: { type: String,required: true, },
+    dniusu: { type: String, required: true, },
     mailusu: { type: String, required: true, },
     passusu: { type: String, required: true, default: "" },
     rol: {
         type: String,
-        enum: ["","admin", "doctor", "paciente"],
+        enum: ["", "admin", "doctor", "paciente"],
         default: ""
     },
     lopdusu: { type: Boolean, required: true}
