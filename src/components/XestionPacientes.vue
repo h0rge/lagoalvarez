@@ -404,7 +404,6 @@ const limpiaFormpac = () => {
 
 form {
   display: flex;
-  padding: 2rem;
   align-self: center;
   width: 100%;
   max-width: 100%;

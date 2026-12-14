@@ -4,12 +4,14 @@
         <form @submit.prevent="guardarDoctor">
             <div class="fila">
                 <div class="campo campo-id">
-                    <label>ID</label>
-                    <input v-model="novoDoctor._id" 
+                    <label>ID:</label>
+                    <div class="campo-botones">
+                        <input v-model="novoDoctor._id" 
                         type="text" class="inputdisabled" required style="text-align: center;" readonly/>
+                        <button type="button" @click="limpiaFormdoc">✨</button>
+                        <button type="button" @click="buscarDoctor">🔍</button>
+                    </div>
                 </div>
-                <button type="button" @click="limpiaFormdoc">✨</button>
-                <button type="button" @click="buscarDoctor">🔍</button>
                 <div class="campo campo-nome">
                     <label>Nome:</label>
                     <input v-model="novoDoctor.nomedoc" type="text" @keyup.enter="corrixirNome()" @blur="corrixirNome()"
@@ -22,23 +24,26 @@
                 </div>
             </div>
             <div class="fila">
-                <div class="campo campo-colegiado">
+                <div class="campo campo-horizontal campo-colegiado">
                     <label>Colegiado</label>
-                    <input  v-model="novoDoctor.coledoc"
-                        type="radio" 
-                        :value="false"
-                        name="colegiado" 
-                        id="si-radio" 
-                        required />
-                    <label for="si-radio">Si</label>
-                            <input 
-                            v-model="novoDoctor.coledoc" 
-                            type="radio" 
-                            :value="true"
-                            name="colegiado" 
-                            id="no-radio"
-                            required>
-                    <label for="no-radio">No</label>
+                    <div class="campo-horizontal">
+                        
+                        <input  v-model="novoDoctor.coledoc"
+                            type="radio"
+                            :value="false"
+                            name="colegiado"
+                            id="si-radio"
+                            required />
+                        <label for="si-radio">Si</label>
+                                <input
+                                v-model="novoDoctor.coledoc"
+                                type="radio"
+                                :value="true"
+                                name="colegiado"
+                                id="no-radio"
+                                required>
+                        <label for="no-radio">No</label>
+                    </div>
                 </div>
 
                 <div class="campo campo-correo">
@@ -415,6 +420,12 @@ form {
   gap: 0.4rem;
   flex: 1 1 12rem;
   min-width: 0;
+}
+
+.campo-colegiado {
+    flex: 0.3;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 .campo-botones {

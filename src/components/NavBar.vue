@@ -36,9 +36,12 @@
 import { ref } from "vue" // será boolean
 const isOpen = ref(false) // actívase cuando fago click
 import { useauthStore } from '../store/authStore';
+import { alertaInfo } from "../utils/alertas";
 
+const authStore = useauthStore();
 function cerrarSesion() {
-  useauthStore().logout()
+  authStore().logout()
+  sessionStorage.clear()
   isOpen.value = false
 }
 </script>
@@ -100,7 +103,7 @@ details > ul {
   right: 0px;
   background-color: #1b6534;
   border-radius: 0px 0px 9px 9px;
-  padding: 0px 15px 15px 15px;
+  padding: 0px 19px 15px 19px;
 }
 
 /* NUEVO */
@@ -124,7 +127,7 @@ details > ul {
     top: 50px;
     right: 0;
     flex-direction: column;
-    background: #1b4965;
+    background: #1b6534;
     padding: 1rem;
   }
 

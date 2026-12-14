@@ -66,6 +66,7 @@ async function creaAdmin() {
             dniusu: "99999999R",
             mailusu: "admin@sanidadteis.com",
             passusu: passHash,
+            lopdusu: true,
             rol: "admin"
         });
         console.log("Admin default creado");

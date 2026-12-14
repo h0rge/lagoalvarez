@@ -61,6 +61,8 @@ export const useauthStore = defineStore("auth", {
       this.token = null;
 
       localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.clear()
     },
   },
 });
