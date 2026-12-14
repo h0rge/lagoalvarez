@@ -17,14 +17,16 @@
           <summary>Identifícate</summary>
           <ul class="lista-acceso-opciones">
             <li>
-              <RouterLink to="/" v-if="useauthStore.estaAutenticado" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
+              <RouterLink to="/acceso" v-if="authStore.estaAutenticado" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
             </li>
-            <li>
-              <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
-            </li>
-            <li>
-              <RouterLink to="/rexistro" style="color: white;">Registrarse</RouterLink>
-            </li>
+            <div v-if="!authStore.estaAutenticado">
+              <li>
+                <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/rexistro" style="color: white;">Registrarse</RouterLink>
+              </li>
+            </div>
           </ul>
         </details>
       </li>
@@ -40,9 +42,11 @@ import { alertaInfo } from "../utils/alertas";
 
 const authStore = useauthStore();
 function cerrarSesion() {
-  authStore().logout()
+  authStore.logout()
   sessionStorage.clear()
   isOpen.value = false
+  console.log("Sesión pechada")
+  alertaInfo("Sesión pechada con éxito!")
 }
 </script>
 
