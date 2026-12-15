@@ -202,7 +202,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  flex: 1 1 12rem;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
