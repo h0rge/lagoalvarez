@@ -1,15 +1,17 @@
 <template>
-    <div class="xestion-citas">
+    <div class="xestion-cita">
         <h4>📅Xestión de citas</h4>
         <form @submit.prevent="guardarCita">
             <div class="fila">
                 <div class="campo campo-id">
                     <label>ID cita:</label>
+                    <div class="campo-botones">
                     <input v-model="novaCita._id" readonly
                         type="text" class="inputdisabled" required style="text-align: center;"/>
-                </div>
-                <button type="button" @click="limpiarFormcita">✨</button>
-                <button type="button" @click="buscarDoctor">🔍</button>
+                                <button type="button" @click="limpiarFormcita">✨</button>
+                                <button type="button" @click="buscarDoctor">🔍</button>
+                            </div>
+                    </div>
                 <div class="campo campo-dnipac">
                     <label>DNI do Paciente:</label>
                     <input v-model="novaCita.pacienteDNI" readonly
@@ -442,69 +444,68 @@ async function eliminarCita(index) {
 }
 
 .xestion-cita {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    background: white;
-    padding: clamp(1rem, 3vw, 2rem);
-    overflow: hidden;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  /* opcional para que no crezca demasiado en pantallas muy grandes */
+  background: white;
+  padding: 2rem;
+  overflow: visible;
+  border-radius: 2px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 form {
-    display: flex;
-    padding: 0;
-    width: 100%;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-    box-sizing: border-box;
+  display: flex;
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .fila {
     display: flex;
-    align-items: flex-end;
     flex-wrap: wrap;
     gap: 1rem;
     width: 100%;
 }
 
 .campo {
-    display: flex;
-    flex: 1 1 220px;
-    min-width: min(100%, 220px);
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0.35rem;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.campo-botones {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.25rem;  
 }
 
 .campo label {
-    font-weight: 600;
-    color: #374151;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+  font-weight: 500;
+  font: bold;
+  text-align: start;
 }
 
-.campo input,
-.campo select {
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea {
     width: 100%;
+    min-width: 0;
     min-height: 2.5rem;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid #d1d5db;
-    border-radius: 3px;
+    padding: 0.5rem;
     box-sizing: border-box;
-    background: #fff;
-}
-
-.campo input:focus,
-.campo select:focus {
-    outline: 2px solid rgba(5, 117, 89, 0.25);
-    border-color: #057559;
+    border-radius: 10px;
+    font: inherit;
 }
 
 .fila > .error-message {

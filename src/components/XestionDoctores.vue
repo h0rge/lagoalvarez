@@ -84,15 +84,15 @@
                     </a>
                 </label>
             </div>
-            <div class="fila fila-botones">
+            <div class="fila fila-centrada">
                 <button
-                    type="submit"
-                    class="btn-guardar"
-                    :disabled="novoDoctor.nomedoc === '' ||
+                type="submit"
+                class="btn-guardar"
+                :disabled="novoDoctor.nomedoc === '' ||
                                novoDoctor.apeldoc === '' ||
                                !novoDoctor.espedoc ||
                                !novoDoctor.loddoc
-                    ">
+                               ">
                     Gardar
                 </button>
                 <button
@@ -381,25 +381,29 @@ const limpiaFormdoc = () => {
 }
 
 .xestion-doctor {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    background: white;
-    padding: clamp(1rem, 3vw, 2rem);
-    overflow: hidden;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  /* opcional para que no crezca demasiado en pantallas muy grandes */
+  background: white;
+  padding: 2rem;
+  overflow: visible;
+  border-radius: 2px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
+
 form {
-    display: flex;
-    padding: 0;
-    width: 100%;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-    box-sizing: border-box;
+  display: flex;
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .campo input:not([type="checkbox"]):not([type="radio"]),

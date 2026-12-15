@@ -68,7 +68,7 @@
         </div>
       </div>
       
-      <div class="fila">
+      <div class="fila fila-centrada">
         <div>
           <button type="submit" class="btn-guardar" :disabled="
             novoPaciente.dnipac === '' ||
@@ -459,6 +459,7 @@ form {
   font: bold;
   text-align: start;
 }
+
 .fila {
   display: flex;
   flex-wrap: wrap;
