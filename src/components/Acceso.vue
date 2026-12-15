@@ -5,26 +5,17 @@
     </h4>
     <form @submit.prevent="handleLogin">
       <div class="fila">
-        <div class="campo campo-label">
-          <label>DNI:</label>
-        </div>
-      </div>
-      <div class="fila">
-        <div class="campo campo-dni">
+        <div class="campo">
+          <label>DNI:</label>  
           <input v-model="usuario"
             type="text" placeholder="Introduce o teu DNI" required style=""
             @blur="usuario = dniMayus(usuario)"
             />
-            <br>
         </div>
       </div>
       <div class="fila">
-        <div class="campo campo-label">
+        <div class="campo">
           <label>Contrasinal:</label>
-        </div>
-      </div>
-      <div class="fila">
-        <div class="campo campo-contrasinal">
           <input v-model="password" type="password" required placeholder="Introduce o teu contrasinal"/>
         </div>
       </div>
@@ -32,16 +23,20 @@
         <button type="submit" class="btn" :disabled="!dniValido(usuario)">
           Lembrar Sesión
         </button>
-        <div class="fila">
-          <div class="campo campo-conta">          
+      </div>
+      <div class="fila">
+        <div class="campo">
             <p>Non tes conta? <a href="rexistro">Rexístrate</a></p>
         </div>
-        </div>
+      </div>
+      <div class="fila">
         <div>
           <hr>
         </div>
-        <div class="btn-esquecer">
-          <p><a href="">Esqueciches o contrasinal?</a></p>
+      </div>
+      <div class="fila">
+        <div class="campo">
+            <p><a href="">Esqueciches o contrasinal?</a></p>
         </div>
       </div>
     </form>
@@ -165,7 +160,6 @@ function validarDni2(dniusu) {
 
 form {
   display: flex;
-  padding: 2rem;
   align-self: center;
   width: 100%;
   max-width: 100%;
@@ -173,6 +167,18 @@ form {
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
+}
+
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font: inherit;
 }
 
 .fila {
@@ -193,38 +199,20 @@ form {
 }
 
 .campo {
-  flex-wrap: wrap;
   display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 0.5rem;
-  border-radius: 0px;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 12rem;
   min-width: 0;
 }
 
-.campo-dni {
-  flex: 3;
-  /* ocupa menos espacio */
-  border-radius: 0px;
-}
-
 .campo label {
-  max-width: 100px;
-  flex: 0 0 auto;
-  white-space: nowrap;
   font-weight: 500;
   font: bold;
-  align-items: center;
+  text-align: start;
 }
-
 .campo input {
   flex: 1;
-  /* ocupa todo el espacio restante */
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 0px;
-  box-sizing: border-box;
-  align-items: center;
 }
 
 .btn-guardar {

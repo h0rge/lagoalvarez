@@ -71,7 +71,8 @@
                         name="" 
                         id="tarifaCita">
                 </div>
-                <div class="campo campo-estado">
+                <div class="campo">
+                    <label for="estado">Estado</label>
                     <select 
                         v-model="novaCita.estado"
                         name="estado" 
