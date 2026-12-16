@@ -7,29 +7,54 @@
 
     <!-- MODIFICADO -->
     <ul :class="['menu', { open: isOpen }]">
-      <li><RouterLink to="/">Inicio</RouterLink></li>
-      <li><RouterLink to="/xestionpacientes">Pacientes</RouterLink></li>
-      <li><RouterLink to="/xestion-doctores">Doctores</RouterLink></li>
-      <li><RouterLink to="/xestion-citas">Citas</RouterLink></li>
-      <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
-      <li>
-        <details name="Acceso">
-          <summary>Identifícate</summary>
-          <ul class="lista-acceso-opciones">
+      <div :class="['menu2']" v-if="!authStore.estaAutenticado">
+        <li><RouterLink to="/">Inicio</RouterLink></li>
+        <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
+        <li>
+          <button type="button" class="text-white hover:text-[#ffe66d] transition-colors py-1 px-7  cursor-pointer" style="background: none; border: none;"
+            title="Menú de usuario" aria-label="Menú de usuario" @click="mostrarMenu = !mostrarMenu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+            </svg>
+          </button>
+          <ul v-if="mostrarMenu" class="lista-acceso-opciones">
             <li>
-              <RouterLink to="/acceso" v-if="authStore.estaAutenticado" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
+              <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
             </li>
-            <div v-if="!authStore.estaAutenticado">
-              <li>
-                <RouterLink to="/acceso" style="color: white;">Acceso</RouterLink>
-              </li>
-              <li>
-                <RouterLink to="/rexistro" style="color: white;">Registrarse</RouterLink>
-              </li>
-            </div>
+            <li>
+              <RouterLink to="/rexistro" style="color: white;">Registrarse</RouterLink>
+            </li>
           </ul>
-        </details>
-      </li>
+        </li>
+      </div>
+      <div :class="['menu2']" v-if="authStore.esAdmin">
+        <li><RouterLink to="/">Inicio</RouterLink></li>
+        <li><RouterLink to="/xestionpacientes">Pacientes</RouterLink></li>
+        <li><RouterLink to="/xestion-doctores">Doctores</RouterLink></li>
+        <li><RouterLink to="/xestion-citas">Citas</RouterLink></li>
+        <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
+        <li>
+          <RouterLink to="/acceso" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
+        </li>
+      </div>
+      <div :class="['menu2']" v-if="authStore.esPaciente">
+        <li><RouterLink to="/">Inicio</RouterLink></li>
+        <li><RouterLink to="/xestionpacientes">Pacientes</RouterLink></li>
+        <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
+        <li>
+          <RouterLink to="/acceso" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
+        </li>
+      </div>
+      <div :class="['menu2']" v-if="authStore.esDoctor">
+        <li><RouterLink to="/">Inicio</RouterLink></li>
+        <li><RouterLink to="/xestiondoctores">Doctores</RouterLink></li>
+        <li><RouterLink to="/sobrenos">Sobre nós</RouterLink></li>
+        <li>
+          <RouterLink to="/acceso" @click="cerrarSesion()" style="color: white;">Log Out</RouterLink>
+        </li>
+      </div>
     </ul>
   </nav>
 </template>
@@ -39,6 +64,8 @@ import { ref } from "vue" // será boolean
 const isOpen = ref(false) // actívase cuando fago click
 import { useauthStore } from '../store/authStore';
 import { alertaInfo } from "../utils/alertas";
+let mostrarMenu = ref(false)
+
 
 const authStore = useauthStore();
 function cerrarSesion() {
@@ -51,20 +78,6 @@ function cerrarSesion() {
 </script>
 
 <style scoped>
-details > summary {
-  font-weight: bold;
-  font-size: 1rem;
-  color: white;
-  cursor: pointer;
-  list-style: none;
-}
-details > ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-
 
 .navbar {
   position: sticky;
@@ -101,14 +114,34 @@ details > ul {
   border-bottom: 0.2rem solid #ffe66d;
 }
 
+.menu2 {
+  display: flex;
+  gap: 0.8rem;
+  list-style: none;
+  align-items: center;
+}
+
+.menu2 a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu2 a.router-link-active {
+  border-bottom: 0.2rem solid #ffe66d;
+}
+
 .lista-acceso-opciones {
   position: absolute;
   top: calc(100%);
   right: 0px;
   background-color: #1b6534;
-  border-radius: 0px 0px 9px 9px;
-  padding: 0px 19px 15px 19px;
+  border-radius: 0px 0px 0px 30px;
+  padding: 0px 14px 15px 15px;
+  list-style: none;
 }
+
+
 
 /* NUEVO */
 .hamburger {
@@ -131,8 +164,15 @@ details > ul {
     top: 50px;
     right: 0;
     flex-direction: column;
+  }
+  
+  .menu2 {
+    top: 50px;
+    right: 0;
+    flex-direction: column;
     background: #1b6534;
     padding: 1rem;
+    border-radius: 0px 0px 0px 0px;
   }
 
   .menu.open {

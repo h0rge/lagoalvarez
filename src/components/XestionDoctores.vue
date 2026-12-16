@@ -75,23 +75,13 @@
                     </select>
                 </div>
             </div>
-            <div class="campo-condicions">
-                <label>
-                    <input v-model="novoDoctor.loddoc" type="checkbox" /> Aceptar a
-                    <a :href="$router.resolve({ name: 'PoliticaPrivacidad' }).href" target="_blank"
-                        rel="noopener noreferrer">
-                        Política de privacidade e confidencialidade
-                    </a>
-                </label>
-            </div>
             <div class="fila fila-centrada">
                 <button
                 type="submit"
                 class="btn-guardar"
                 :disabled="novoDoctor.nomedoc === '' ||
                                novoDoctor.apeldoc === '' ||
-                               !novoDoctor.espedoc ||
-                               !novoDoctor.loddoc
+                               !novoDoctor.espedoc
                                ">
                     Gardar
                 </button>
@@ -155,6 +145,7 @@
     import { getPacientes } from '../api/pacientes.js'
     import { jsPDF } from 'jspdf'
     import { autoTable } from 'jspdf-autotable'
+
     
 const especialidades = ref([])
 

@@ -74,8 +74,7 @@
             novoPaciente.dnipac === '' ||
             novoPaciente.nomepac === '' ||
             novoPaciente.apelpac === '' ||
-            novoPaciente.movilpac === '' ||
-            !novoPaciente.lodpac
+            novoPaciente.movilpac === ''
             ">
             Gardar
           </button>
