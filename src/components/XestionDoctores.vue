@@ -24,35 +24,10 @@
                 </div>
             </div>
             <div class="fila">
-                <div class="campo campo-horizontal campo-colegiado">
-                    <label>Colegiado</label>
-                    <div class="campo-horizontal">
-                        
-                        <input  v-model="novoDoctor.coledoc"
-                            type="radio"
-                            :value="false"
-                            name="colegiado"
-                            id="si-radio"
-                            required />
-                        <label for="si-radio">Si</label>
-                                <input
-                                v-model="novoDoctor.coledoc"
-                                type="radio"
-                                :value="true"
-                                name="colegiado"
-                                id="no-radio"
-                                required>
-                        <label for="no-radio">No</label>
-                    </div>
-                </div>
-
                 <div class="campo campo-correo">
                     <label>Correo:</label>
                     <input v-model="novoDoctor.maildoc" type="email" required />
                 </div>
-
-            </div>
-            <div class="fila">
                 <div class="campo campo-telefono">
                     <label>Telefono:</label>
                     <input v-model="novoDoctor.movildoc" 
@@ -63,6 +38,33 @@
 
                 <div v-if="novoDoctor.movildoc !== '' && (!validarTelf())" class="error-message">
                     <p class="error">O teléfono non é válido</p>
+                </div>
+            </div>
+            <div class="fila">
+                <div class="campo campo-colegiado">
+                    <label>Colegiado:</label>
+                    <div class="campo-horizontal">
+                        <div class="inputradio">
+                            <input  v-model="novoDoctor.coledoc"
+                                type="radio"
+                                :value="false"
+                                name="colegiado"
+                                id="si-radio"
+                                required />
+                            <label for="si-radio">Si</label>
+                        </div>
+                        
+                        <div class="inputradio">
+                            <input
+                                v-model="novoDoctor.coledoc"
+                                type="radio"
+                                :value="true"
+                                name="colegiado"
+                                id="no-radio"
+                                required>
+                            <label for="no-radio">No</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="campo campo-especialidad">
@@ -418,9 +420,7 @@ form {
 }
 
 .campo-colegiado {
-    flex: 0.3;
-    align-items: center;
-    justify-content: space-evenly;
+    flex: none;
 }
 
 .campo-botones {
@@ -440,7 +440,11 @@ form {
 
 
 .campo-horizontal {
+  display: flex;
   flex-direction: row;
+  gap: 0.4rem;
+  flex: 1 1;
+  min-width: 0;
 }
 
 .campo label {
@@ -448,6 +452,11 @@ form {
   font: bold;
   text-align: start;
 }
+
+.inputradio {
+    align-content: center;
+}
+
 .fila {
   display: flex;
   flex-wrap: wrap;
