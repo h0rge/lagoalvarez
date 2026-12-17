@@ -1,6 +1,6 @@
 <template>
     <div class="xestion-cita">
-        <h4>📅Xestión de citas</h4>
+        <h4 class="h4">📅Xestión de citas</h4>
         <form @submit.prevent="guardarCita">
             <div class="fila">
                 <div class="campo campo-id">
@@ -95,10 +95,7 @@
                 </textarea>
                 </div>
             </div>
-            <div class="fila fila-checkbox">
-                <input type="checkbox" v-model="listandoTodas" @change="listarTodas" id="listar-todas"><label for="listar-todas">Listar todas</label>
-            </div>
-            <div class="fila">
+            <div class="fila fila-centrada">
                 <button
                     type="submit"
                     class="btn-guardar"
@@ -118,15 +115,24 @@
         </form>
         <!--A: Se verá este comentario?-->
         <!--B: No, no se verá-->
-        <h4><span>📋 Listaxe de Citas Paciente: {{ pacienteStore.apelpac }}</span></h4>
+        <div class="h4 fila fila-separada">
+        <div class="campo" >
+            <h4 class="listacitas">
+                <span>📋 Listaxe de Citas Paciente: {{ pacienteStore.apelpac }}</span>
+            </h4>
+        </div>
+        <div class="campo-horizontal">
+            <label for="listar-todas">Listar todas</label>
+            <input type="checkbox" v-model="listandoTodas" @change="listarTodas" id="listar-todas">
+        </div>
+        </div>
         <table v-if="(novaCita.pacienteDNI || listandoTodas) && citas.length > 0">
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Fecha</th>
                     <th>DNI do Paciente</th>
-                    <th>Nome Doctor</th>
-                    <th>ID do Doctor</th>
+                    <th>Doctor</th>
                     <th>Hora</th>
                     <th>Motivo da Cita</th>
                     <th>Tarifa</th>
@@ -139,8 +145,10 @@
                     <td style="text-align: center;">{{ index + 1 }}</td>
                     <td style="text-align: center;">{{ c.fecha }}</td>
                     <td>{{ c.pacienteDNI }}</td>
-                    <td>{{ buscarNombreDoctor(c) }}</td>
-                    <td>{{ c.doctorId }}</td>
+                    <td>
+                        <p style="text-align: center; font-weight: bold;">{{ buscarNombreDoctor(c) }}</p>
+                        <p style="font-size: smaller;">{{ c.doctorId }}</p>
+                    </td>
                     <td>{{ c.hora }}</td>
                     <td>{{ c.motivo }}</td>
                     <td>{{ c.tarifa }}</td>
@@ -479,8 +487,9 @@ form {
 .campo {
   display: flex;
   flex-direction: column;
+  justify-self: center;
   gap: 0.4rem;
-  flex: 1 1 12rem;
+  flex: 1 1;
   min-width: 0;
 }
 
@@ -509,6 +518,17 @@ form {
     font: inherit;
 }
 
+.campo-horizontal {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding-right: 0.9rem;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1;
+  min-width: 0;
+}
+
 .fila > .error-message {
     flex: 1 1 100%;
     margin: 0;
@@ -517,6 +537,22 @@ form {
 .fila > button:not(.btn-guardar) {
     min-height: 2.5rem;
     align-self: flex-end;
+}
+
+.fila-separada {
+    justify-content: space-evenly
+}
+
+.fila-centrada {
+  justify-content: center;
+}
+
+.fila-derecha {
+  justify-content: start;
+}
+
+.fila-izda {
+  justify-content: end;
 }
 
 .btn-guardar {
@@ -566,15 +602,20 @@ form {
     padding-right: 5rem;
 }
 
-table {
+.listacitas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-    font-size: 0.8rem;
-    border: 1px solid #ddd;
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  align-self: center;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  border: 1px solid #ddd;
 }
 
 th,
@@ -589,13 +630,18 @@ th {
     background-color: #f8f9fa;
 }
 
-h4 {
-    width: 100%;
+.h4 {
     text-align: center;
     margin-bottom: 1rem;
     font-weight: 600;
     background-color: #07c751;
     color: white;
+    align-items: center;
+}
+
+.listacitas{
+    padding-left: 0.9rem;
+
 }
 
 @media (max-width: 768px) {

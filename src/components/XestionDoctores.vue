@@ -33,11 +33,10 @@
                     <input v-model="novoDoctor.movildoc" 
                     type="text" 
                     pattern="[679][0-9]{8}"
-                    required />
-                </div>
-
-                <div v-if="novoDoctor.movildoc !== '' && (!validarTelf())" class="error-message">
-                    <p class="error">O teléfono non é válido</p>
+                    required/>    
+                    <div v-if="novoDoctor.movildoc !== '' && (!validarTelf())" class="error-message">
+                        <p class="error">O teléfono non é válido</p>
+                    </div>
                 </div>
             </div>
             <div class="fila">
@@ -524,14 +523,12 @@ form {
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-    font-size: 0.8rem;
-    border: 1px solid #ddd;
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+  width: 100%;
+  border-collapse: separate;
+  align-self: center;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  border: 1px solid #ddd;
 }
 
 th,

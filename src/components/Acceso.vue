@@ -6,9 +6,9 @@
     <form @submit.prevent="handleLogin">
       <div class="fila">
         <div class="campo">
-          <label>DNI:</label>  
+          <label>Usuario:</label>  
           <input v-model="usuario"
-            type="text" placeholder="Introduce o teu DNI" required style=""
+            type="text" placeholder="Introduce o teu correo-e ou DNI" required style=""
             @blur="usuario = dniMayus(usuario)"
             />
         </div>
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="fila">
-        <button type="submit" class="btn" :disabled="!dniValido(usuario)">
+        <button type="submit" class="btn" :disabled="!dniValido(usuario) && !mailValido(usuario)">
           Lembrar Sesión
         </button>
       </div>
@@ -107,6 +107,14 @@ async function handleLogin() {
 
 function dniValido(dniusu) {
   return validarDni(dniusu) && validarDni2(dniusu);
+}
+
+function mailValido(mail) {
+  console.log(mail);
+  
+  console.log(/[a-z]+\@[a-z]+\.[a-z]+/i.test(mail));
+  
+  return /[a-z]+\@[a-z]+\.[a-z]+/i.test(mail)
 }
 
 function dniMayus(usuario) {

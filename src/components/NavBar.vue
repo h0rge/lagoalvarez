@@ -137,7 +137,7 @@ function cerrarSesion() {
   right: 0px;
   background-color: #1b6534;
   border-radius: 0px 0px 0px 30px;
-  padding: 0px 14px 15px 15px;
+  padding: 0px 14px 25px 15px;
   list-style: none;
 }
 
